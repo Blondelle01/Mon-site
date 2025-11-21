@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calcul du Cycle & Calendrier</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #ffeaf2;
+        }
+
+        header {
+            background: #ff5c8d;
+            padding: 15px;
+            color: white;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 600px;
+            background: white;
+            margin: 20px auto;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #ff5c8d;
+            color: white;
+            border: none;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e54d7c;
+        }
+
+        #result {
+            background: #ffe3ef;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .day {
+            background: #fce4ec;
+            text-align: center;
+            padding: 10px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .regle {
+            background: #ff8fab;
+            color: white;
+        }
+
+        .fertile {
+            background: #8ecae6;
+            color: white;
+        }
+
+        nav a {
+            display: block;
+            padding: 10px;
+            text-align: center;
+            background: #ff5c8d;
+            margin-top: 10px;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            background: #e54d7c;
+        }
+    </style>
+</head>
+<body>
+
+<header>Calcul du Cycle & Calendrier</header>
+
+<div class="container">
+    <label>Date des dernières règles :</label>
+    <input type="date" id="dateRegle">
+
+    <label>Durée moyenne du cycle :</label>
+    <input type="number" id="cycle" placeholder="Ex : 28">
+
+    <button onclick="calculer()">Calculer</button>
+
+    <div id="result"></div>
+
+    <div id="calendar" class="calendar"></div>
+</div>
+
+<nav>
+    <a href="home.html">🏠 Retour à l'accueil</a>
+    <a href="index.html">🚪 Se déconnecter</a>
+</nav>
+
+<script>
+function calculer() {
+    const dateRegle = document.getElementById("dateRegle").value;
+    const cycle = parseInt(document.getElementById("cycle").value);
+
+    if (!dateRegle || !cycle) {
+        alert("Veuillez remplir tous les champs.");
+        return;
+    }
+
+    const start = new Date(dateRegle);
+    const ovulation = new Date(start);
+    ovulation.setDate(start.getDate() + (cycle - 14));
+
+    const nextRegles = new Date(start);
+    nextRegles.setDate(start.getDate() + cycle);
+
+    document.getElementById("result").innerHTML = `
+        📌 **Ovulation :** ${ovulation.toLocaleDateString()} <br>
+        📌 **Prochaines règles :** ${nextRegles.toLocaleDateString()}
+    `;
+
+    afficherCalendrier(start, cycle, ovulation);
+}
+
+function afficherCalendrier(start, cycle, ovulation) {
+    const calendar = document.getElementById("calendar");
+    calendar.innerHTML = "";
+
+    for (let i = 0; i < 35; i++) {
+        const jour = new Date(start);
+        jour.setDate(start.getDate() + i);
+
+        const div = document.createElement("div");
+        div.classList.add("day");
+        div.innerHTML = jour.getDate();
+
+        if (i < 5) {
+            div.classList.add("regle");
+        }
+
+        if (jour >= new Date(ovulation - 2*86400000) && jour <= new Date(ovulation + 2*86400000)) {
+            div.classList.add("fertile");
+        }
+
+        calendar.appendChild(div);
+    }
+}
+</script>
+
+</body>
+</html>

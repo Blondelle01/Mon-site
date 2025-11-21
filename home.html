@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Accueil</title>
+<style>
+body { font-family: Arial; background:#ffe6ee; margin:0; padding:0;}
+nav { background:#d6336c; padding:15px; text-align:center;}
+nav a { color:white; margin:0 10px; text-decoration:none; font-weight:bold;}
+nav a:hover { text-decoration: underline;}
+header { text-align:center; padding:40px 20px; background:linear-gradient(to bottom right, #ffb3c6, #ffe6ee);}
+h1 { color:#d6336c;}
+.container { max-width:700px; margin:auto; padding:15px;}
+.card { background:white; padding:20px; margin:15px 0; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.1); transition:0.3s;}
+.card:hover { transform:translateY(-5px); box-shadow:0 10px 20px rgba(0,0,0,0.2);}
+.card a { display:block; text-align:center; color:#d6336c; font-weight:bold; text-decoration:none; margin-top:10px; }
+.card a:hover { text-decoration:underline; }
+footer { text-align:center; padding:20px; color:#555; margin-top:30px;}
+</style>
+</head>
+<body>
+<nav>
+    <a href="home.html">Accueil</a>
+    <a href="calcul_et_calendrier.html">Calcul & Calendrier</a>
+    <a href="astuces.html">Astuces & Conseils</a>
+    <a href="#" onclick="logout()">Se déconnecter</a>
+</nav>
+
+<header>
+    <h1>🌸 Bienvenue dans ton suivi du cycle</h1>
+    <p>Connecte-toi avec ton corps et prends soin de toi 💗</p>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h3>🧮 Calcul et Calendrier</h3>
+        <a href="calcul_et_calendrier.html">Accéder</a>
+    </div>
+    <div class="card">
+        <h3>💡 Astuces et Conseils</h3>
+        <a href="astuces.html">Accéder</a>
+    </div>
+</div>
+
+<footer>
+© 2025 • Développé par Kenmogne Kamto Blondelle Patritia 💗
+</footer>
+
+<script>
+if(localStorage.getItem("loggedIn") !== "true"){ window.location.href="index.html"; }
+function logout(){ localStorage.removeItem("loggedIn"); window.location.href="index.html"; }
+</script>
+</body>
+</html>

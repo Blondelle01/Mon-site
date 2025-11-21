@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connexion</title>
+<style>
+body { font-family: Arial; background: #ffe6ee; display: flex; justify-content: center; align-items: center; height:100vh; margin:0;}
+.container { background:white; padding:30px; border-radius:15px; box-shadow:0 5px 15px rgba(0,0,0,0.2); width:300px; }
+input { width:100%; padding:12px; margin:10px 0; border-radius:8px; border:1px solid #ccc; font-size:16px;}
+button { width:100%; padding:12px; background:#d6336c; color:white; border:none; font-weight:bold; cursor:pointer; border-radius:8px; transition:0.3s;}
+button:hover { background:#b82b5a; transform:scale(1.05);}
+</style>
+</head>
+<body>
+<div class="container">
+    <h2 style="text-align:center; color:#d6336c;">🔒 Connexion</h2>
+    <input type="text" id="username" placeholder="Nom d'utilisateur">
+    <input type="password" id="password" placeholder="Mot de passe">
+    <button onclick="login()">Se connecter</button>
+    <p id="error" style="color:red; font-size:14px;"></p>
+</div>
+
+<script>
+function login(){
+    const user = document.getElementById("username").value;
+    const pass = document.getElementById("password").value;
+    // Simple exemple, tu peux améliorer sécurité et stockage
+    if(user === "femme" && pass === "1234"){
+        localStorage.setItem("loggedIn","true");
+        window.location.href="home.html";
+    } else {
+        document.getElementById("error").innerText="Nom d'utilisateur ou mot de passe incorrect";
+    }
+}
+</script>
+</body>
+</html>
